@@ -5,7 +5,7 @@ MRE (MediaTek Runtime Environment) applications are **native ARM programs** that
 ## Compilation
 
 ```bash
-# From the fpdoom root directory (parent of fpmre)
+# From the fpdoom root directory
 make -C fpmre TOOLCHAIN=arm-none-eabi CHIP=0 LIBC_SDIO=3
 ```
 
@@ -13,7 +13,7 @@ make -C fpmre TOOLCHAIN=arm-none-eabi CHIP=0 LIBC_SDIO=3
 - `CHIP=0`: target all (# 0 - detect, 1 - SC6531E, 2 - SC6531, 3 - SC6530)
 - `LIBC_SDIO=3`: SDIO library for SD card
 
-The generated binary is located at `fpbin/fpmre.bin`.
+The generated binary is located at `fpmre/fpmre.bin`.
 
 ## Installation on Phone
 
@@ -22,7 +22,7 @@ The generated binary is located at `fpbin/fpmre.bin`.
    ```
    |MREmu| fpbin/fpmre.bin $@0
    ```
-3. Restart the phone and launch fpmre from the fpmenu
+3. restart the phone and launch fpmre from the fpmenu
 
 ## What's New in v0.5.25: RXManager Fixed (Trial), Speed, Residual Magenta
 
