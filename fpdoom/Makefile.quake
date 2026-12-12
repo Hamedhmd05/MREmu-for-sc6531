@@ -1,0 +1,61 @@
+# Quake for fpdoom (standalone binary like fpdoom.bin)
+# Based on id's WinQuake software renderer
+
+NAME = fpquake
+QUAKE_DIR = ../quake_src
+USE_ASM = 0
+LTO = 0
+KEYTRN_PC = 1
+
+# App sources (our system integration)
+APP_SRCS = keytrn quake_scr_update i_system i_video i_sound
+ifneq ($(USE_ASM), 0)
+APP_SRCS += doomasm
+endif
+
+# Quake software renderer sources (from WinQuake)
+QUAKE_SRCS = \
+	cd_null chase cl_demo cl_input cl_main cl_parse cl_tent cmd common console \
+	crc cvar d_edge d_fill d_init d_modech d_part d_polyse d_scan d_sky d_sprite d_surf \
+	d_vars d_zpoint draw host host_cmd in_null keys mathlib menu model net_loop net_main \
+	net_none net_vcr nonintel pr_cmds pr_edict pr_exec r_aclip r_alias r_bsp r_draw \
+	r_edge r_efrag r_light r_main r_misc r_part r_sky r_sprite r_surf r_vars sbar screen \
+	snd_dma snd_mem snd_mix sv_main sv_move sv_phys sv_user view wad world zone
+
+# ARM-optimized sources (compile as ARM -O2)
+QUAKE_ARM = d_edge d_polyse d_scan d_sky d_sprite d_surf d_zpoint r_aclip r_alias r_bsp \
+	r_draw r_edge r_light r_main r_surf mathlib snd_mix
+
+APP_OBJS1 = $(APP_SRCS:%=$(OBJDIR)/app/%.o)
+APP_OBJS2 = $(QUAKE_SRCS:%=$(OBJDIR)/quake/%.o)
+
+include ../buildinc.make
+
+# Quake is 1996 C: implicit functions, mixed pointers, enums in file formats
+# Need gnu99, no short enums, common symbols
+QUAKE_CFLAGS := $(filter-out -std=gnu11,$(APP_CFLAGS)) -std=gnu99 -I$(QUAKE_DIR) -isystem $(SYSDIR)/include -I. \
+	-Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types \
+	-Wno-error=int-conversion -Wno-error=implicit-int -fcommon -fno-short-enums
+
+# ARM sources at -O2 -marm, rest at -Os -mthumb
+$(OBJDIR)/quake/%.o: $(QUAKE_DIR)/%.c | objdir
+	@mkdir -p $(dir $@)
+	$(CC) $(QUAKE_CFLAGS) $(if $(filter $(QUAKE_ARM),$*),-marm -O2,-Os) -w -MMD -MP -c $< -o $@
+
+# Our app sources from quake_src (i_system, i_video, i_sound, quake_scr_update) need QUAKE_CFLAGS for includes
+$(OBJDIR)/app/%.o: $(QUAKE_DIR)/%.c | objdir
+	@mkdir -p $(dir $@)
+	$(CC) $(QUAKE_CFLAGS) -MMD -MP -c $< -o $@
+
+# Our app sources from current dir (keytrn)
+$(OBJDIR)/app/%.o: %.c | objdir
+	@mkdir -p $(dir $@)
+	$(CC) $(APP_CFLAGS) -MMD -MP -c $< -o $@
+
+$(OBJDIR)/app/%.o: %.s | objdir
+	@mkdir -p $(dir $@)
+	$(CC) $(APP_CFLAGS) -c $< -o $@
+
+# Override link for part2 to put libraries after objects (no -lc to avoid newlib syscalls)
+$(OBJDIR)/$(NAME)_part2.elf: $(OBJS2)
+	$(CC) $(LFLAGS) $(OBJS2) -lm -lgcc -o $@

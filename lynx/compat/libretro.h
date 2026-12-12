@@ -1,0 +1,11 @@
+/* Remplace libretro.h : seulement ce dont le cœur Handy a besoin. */
+#ifndef COMPAT_LIBRETRO_H
+#define COMPAT_LIBRETRO_H
+enum retro_log_level { RETRO_LOG_DEBUG = 0, RETRO_LOG_INFO, RETRO_LOG_WARN, RETRO_LOG_ERROR };
+#define RETRO_VFS_FILE_ACCESS_READ 1
+#define RETRO_VFS_FILE_ACCESS_WRITE 2
+#define RETRO_VFS_FILE_ACCESS_HINT_NONE 0
+#define RETRO_VFS_SEEK_POSITION_START 0
+#define RETRO_VFS_SEEK_POSITION_CURRENT 1
+#define RETRO_VFS_SEEK_POSITION_END 2
+#endif

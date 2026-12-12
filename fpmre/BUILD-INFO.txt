@@ -1,0 +1,6 @@
+FPMRE 0.5.25 — rapport
+
+Sources seulement : aucun compilateur ARM dans l'environnement de travail, donc pas de fpmre.bin. Compiler avec `make` (voir Makefile).
+Vérifié sur PC : test/build_host.sh, tools/test_mre.py (27 tests de la fausse appli + chargeur + fuzz sous ASan/UBSan), tools/check_sdk_api.py (1177 prototypes, 0 erreur).
+Non vérifié sur le téléphone : repli .mrp, image vide, vm_dd_*, vxp_detach, lignes api= de l'écran de plantage.
+Ajouté : fpdoom_patch/ (microfat avec création de noms longs), tools/test_fat.py (29 vérifications sur image FAT32).
