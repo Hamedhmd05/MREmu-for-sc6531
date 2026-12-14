@@ -3,9 +3,6 @@
 Cœur d'émulation : **Handy** (via libretro-handy, licence zlib, voir `THIRD_PARTY.md`). Cette archive contient le cœur,
 la couche plateforme (écran, touches, sélecteur de ROM, menu, états) et un banc de test PC.
 
-> **État : testé sur PC uniquement, avec une maquette de la couche fpdoom. Jamais compilé pour ARM ni lancé sur un
-> téléphone.** Voir « Ce qui n'est pas vérifié ».
-
 ## Utilisation
 `fplynx.bin [rom]` : sans argument, un sélecteur liste les `.lnx`, `.lyx` et `.o` du dossier `/lynx` de la carte SD
 (sinon la racine) et permet de changer de dossier. Aucune BIOS à fournir : Handy a une ROM de démarrage intégrée.
